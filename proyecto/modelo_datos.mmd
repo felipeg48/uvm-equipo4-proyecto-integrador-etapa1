@@ -1,0 +1,57 @@
+erDiagram
+    USUARIOS ||--o{ LISTAS_REPRODUCCION : "crea"
+    USUARIOS ||--o{ SEGUIDORES : "sigue"
+    ARTISTAS ||--o{ SEGUIDORES : "es seguido"
+    ARTISTAS ||--o{ ALBUMES : "publica"
+    ALBUMES ||--o{ PISTAS : "contiene"
+    LISTAS_REPRODUCCION ||--o{ LISTA_PISTA : "incluye"
+    PISTAS ||--o{ LISTA_PISTA : "aparece en"
+
+    USUARIOS {
+        int id_usuario PK
+        text nombre
+        text correo UK
+        text contrasena_hash
+        text fecha_nacimiento
+    }
+    ARTISTAS {
+        int id_artista PK
+        text nombre UK
+        text genero
+    }
+    ALBUMES {
+        int id_album PK
+        int id_artista FK
+        text nombre
+        text fecha_lanzamiento
+        text disquera
+    }
+    PISTAS {
+        int id_pista PK
+        int id_album FK
+        text nombre
+        int duracion_seg
+        text ruta
+        text compositores
+        text productor
+        text sello
+        int racha
+        int posicion
+        text estado_lista
+    }
+    LISTAS_REPRODUCCION {
+        int id_lista PK
+        int id_usuario FK
+        text nombre
+        text fecha_creacion
+    }
+    LISTA_PISTA {
+        int id_lista PK, FK
+        int id_pista PK, FK
+        int orden
+    }
+    SEGUIDORES {
+        int id_usuario PK, FK
+        int id_artista PK, FK
+        text fecha_desde
+    }

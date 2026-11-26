@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# se generan al correr el proyecto
+proyecto/canciones_limpias.csv
+proyecto/musica.db
